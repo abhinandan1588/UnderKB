@@ -8,7 +8,12 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { getCategoryLabel, getRelatedTools, getTool, tools } from '@/data/tools';
 import { pageUrl, SITE_NAME } from '@/lib/site';
 
-export const dynamicParams = false;
+/**
+ * NOTE: no `dynamicParams = false` here. With the OpenNext adapter, a request
+ * whose incremental-cache lookup misses would be rendered dynamically — setting
+ * this to false turned every such miss into an instant 404 ("That tool does not
+ * exist") in production. Unknown slugs still 404 correctly via notFound() below.
+ */
 
 /** SSG: prerender one static page per entry in tools.ts. */
 export function generateStaticParams() {

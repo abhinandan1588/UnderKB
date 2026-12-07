@@ -127,6 +127,16 @@ src/
   invokes it internally (via `NEXT_PRIVATE_STANDALONE`) and skips its own bundle
   step then — this is why the `build` script must never call
   `opennextjs-cloudflare build` without `--skipNextBuild` (infinite recursion).
+  `open-next.config.ts` enables the official SSG recipe:
+  `staticAssetsIncrementalCache` + `enableCacheInterception` — prerendered pages
+  are served straight from the worker's static assets (`cdn-cgi/_next_cache/`),
+  populated by the deploy command's cache step and (as a fallback) by
+  `scripts/build-worker.mjs`. Do NOT revert to a bare `defineCloudflareConfig()`:
+  without an incremental cache override the "dummy" cache makes every lookup
+  miss at runtime. `[slug]/page.tsx` intentionally does not set
+  `dynamicParams = false` for the same reason — a cache miss must render
+  dynamically (and unknown slugs still 404 via `notFound()`), not 404 every
+  tool page.
   `npm run verify` checks the prerendered HTML, schemas, sitemap/robots cache and
   worker bundle. Note: `next.config.mjs` intentionally does **not** use
   `output: 'export'` — the OpenNext adapter requires a normal server build, and all

@@ -36,7 +36,13 @@ run('npx', ['next', 'build']);
 
 if (!insideAdapter) {
   run('npx', ['opennextjs-cloudflare', 'build', '--skipNextBuild']);
-  console.log('[build-worker] done: .next + .open-next (worker.js + assets) ready to deploy');
+  // Mirror what `opennextjs-cloudflare deploy` does in its populateCache step:
+  // copy the prerendered-page cache into the static assets so the
+  // static-assets incremental cache finds them even when deploying with plain
+  // `npx wrangler deploy` (the adapter deploy path copies these itself).
+  const { cpSync } = await import('node:fs');
+  cpSync('.open-next/cache', '.open-next/assets/cdn-cgi/_next_cache', { recursive: true });
+  console.log('[build-worker] done: .next + .open-next (worker.js + assets + page cache) ready to deploy');
 } else {
   console.log('[build-worker] next build done — OpenNext adapter will bundle .open-next');
 }
