@@ -117,7 +117,9 @@ src/
 - **Cloudflare Workers (default, CI preset):** the repo ships `open-next.config.ts`
   and `wrangler.jsonc`, so the dashboard build command `npx opennextjs-cloudflare build`
   (plus `npx opennextjs-cloudflare deploy`) works out of the box. Locally:
-  `npm run build` (bundles `.open-next/`) and `npm run deploy` to push it.
+  `npm run build` = plain `next build` (the adapter itself invokes this script as its
+  "Building Next.js app" step, so it must NOT call `opennextjs-cloudflare` — that
+  causes infinite recursion), `npm run deploy` = full worker build + push.
   `npm run verify` checks the prerendered HTML, schemas, sitemap/robots cache and
   worker bundle. Note: `next.config.mjs` intentionally does **not** use
   `output: 'export'` — the OpenNext adapter requires a normal server build, and all

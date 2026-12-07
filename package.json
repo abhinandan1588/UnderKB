@@ -5,8 +5,9 @@
   "description": "Unified, 100% client-side Image & PDF utility suite with programmatic SEO (SSG). Files never leave the browser.",
   "scripts": {
     "postinstall": "node scripts/copy-pdf-worker.mjs",
+    "prebuild": "node scripts/copy-pdf-worker.mjs",
     "dev": "next dev",
-    "build": "node scripts/copy-pdf-worker.mjs && opennextjs-cloudflare build",
+    "build": "next build",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "preview": "opennextjs-cloudflare preview",
     "typecheck": "tsc --noEmit",
