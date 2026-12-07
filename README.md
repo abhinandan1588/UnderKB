@@ -115,11 +115,18 @@ src/
 ## Deploying
 
 - **Cloudflare Workers (default, CI preset):** the repo ships `open-next.config.ts`
-  and `wrangler.jsonc`, so the dashboard build command `npx opennextjs-cloudflare build`
-  (plus `npx opennextjs-cloudflare deploy`) works out of the box. Locally:
-  `npm run build` = plain `next build` (the adapter itself invokes this script as its
-  "Building Next.js app" step, so it must NOT call `opennextjs-cloudflare` — that
-  causes infinite recursion), `npm run deploy` = full worker build + push.
+  and `wrangler.jsonc`, so both dashboard build commands work:
+  `npm run build` (recommended) or `npx opennextjs-cloudflare build`. Both produce
+  the full `.open-next/` bundle (worker.js + assets). Keep the deploy command at
+  the preset value `npx opennextjs-cloudflare deploy` — it does NOT build anything,
+  it only populates caches and runs `wrangler deploy`, so a build must have run
+  first. Locally, `npm run deploy` = build + deploy in one step.
+  `scripts/build-worker.mjs` implements `npm run build`: it runs `next build` in
+  standalone mode and then bundles `.open-next/` via
+  `opennextjs-cloudflare build --skipNextBuild`. It detects when the adapter
+  invokes it internally (via `NEXT_PRIVATE_STANDALONE`) and skips its own bundle
+  step then — this is why the `build` script must never call
+  `opennextjs-cloudflare build` without `--skipNextBuild` (infinite recursion).
   `npm run verify` checks the prerendered HTML, schemas, sitemap/robots cache and
   worker bundle. Note: `next.config.mjs` intentionally does **not** use
   `output: 'export'` — the OpenNext adapter requires a normal server build, and all

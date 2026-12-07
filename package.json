@@ -7,9 +7,9 @@
     "postinstall": "node scripts/copy-pdf-worker.mjs",
     "prebuild": "node scripts/copy-pdf-worker.mjs",
     "dev": "next dev",
-    "build": "next build",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "preview": "opennextjs-cloudflare preview",
+    "build": "node scripts/build-worker.mjs",
+    "deploy": "node scripts/build-worker.mjs && opennextjs-cloudflare deploy",
+    "preview": "node scripts/build-worker.mjs && opennextjs-cloudflare preview",
     "typecheck": "tsc --noEmit",
     "check:seo": "node scripts/check-seo.mjs",
     "verify": "node scripts/verify-export.mjs"
