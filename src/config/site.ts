@@ -5,7 +5,9 @@
  */
 export const siteConfig = {
   name: 'UnderKB',
-  domain: 'https://underkb.com',
+  // Must be the URL the site is actually served from: canonicals, sitemap and
+  // robots.txt are all built from it.
+  domain: 'https://underkb.abhitechno.workers.dev',
   tagline: 'Free Online Image & PDF Compressor, Resizer & Converter to Exact KB',
   description:
     'Compress images and PDFs to an exact KB target, resize exam photos, merge, split and convert — 100% in your browser. Files never leave your device.',

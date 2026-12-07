@@ -21,7 +21,12 @@ export const metadata: Metadata = {
     'exam photo resizer',
     'browser-based file tools',
   ],
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
+  verification: { google: 'TtM9dRhuzpRqkAQY6Q2-gWzNjHH7ArfpMcstNltl2zA' },
   alternates: { canonical: SITE_URL + '/' },
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }] },
   openGraph: {
@@ -51,11 +56,6 @@ const websiteJsonLd = {
   url: SITE_URL + '/',
   description: SITE_DESCRIPTION,
   inLanguage: 'en',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE_URL}/?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
 };
 
 const organizationJsonLd = {
