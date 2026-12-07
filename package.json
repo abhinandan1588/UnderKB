@@ -6,11 +6,12 @@
   "scripts": {
     "postinstall": "node scripts/copy-pdf-worker.mjs",
     "dev": "next dev",
-    "build": "node scripts/copy-pdf-worker.mjs && next build",
+    "build": "node scripts/copy-pdf-worker.mjs && opennextjs-cloudflare build",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "preview": "opennextjs-cloudflare preview",
     "typecheck": "tsc --noEmit",
     "check:seo": "node scripts/check-seo.mjs",
-    "verify": "node scripts/verify-export.mjs",
-    "preview": "npx serve out"
+    "verify": "node scripts/verify-export.mjs"
   },
   "dependencies": {
     "browser-image-compression": "^2.0.2",
@@ -25,12 +26,14 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "wrangler": "^4.171.1"
   }
 }

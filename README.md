@@ -114,9 +114,17 @@ src/
 
 ## Deploying
 
-- **Vercel:** import the repo — `npm run build` and `out/` are detected automatically.
-- **Cloudflare Pages:** build command `npm run build`, output directory `out`.
-- Any static host: upload the generated `out/` directory as-is.
+- **Cloudflare Workers (default, CI preset):** the repo ships `open-next.config.ts`
+  and `wrangler.jsonc`, so the dashboard build command `npx opennextjs-cloudflare build`
+  (plus `npx opennextjs-cloudflare deploy`) works out of the box. Locally:
+  `npm run build` (bundles `.open-next/`) and `npm run deploy` to push it.
+  `npm run verify` checks the prerendered HTML, schemas, sitemap/robots cache and
+  worker bundle. Note: `next.config.mjs` intentionally does **not** use
+  `output: 'export'` — the OpenNext adapter requires a normal server build, and all
+  routes are still prerendered (SSG) so serving stays static-fast.
+- **Vercel:** import the repo — detected automatically.
+- **Any static host (alternative):** add `output: 'export'` back to
+  `next.config.mjs`, run `next build`, and upload the generated `out/` directory.
 
 ## Notes
 
@@ -125,4 +133,3 @@ src/
   users to verify against the latest official notifications.
 - Rasterization (used for exact-KB PDF targets) converts pages to images; the UI
   states this clearly and fast-path skips it when the file already fits.
-# UnderKB
